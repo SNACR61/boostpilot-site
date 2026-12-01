@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BoostPilot | Automatic offers for Eldorado boost requests</title>
+<meta name="description" content="BoostPilot is a Chrome extension that reads new Eldorado boost requests and sends your price, delivery time and message automatically, using your own price table and rules.">
+<meta name="theme-color" content="#0e1013">
+<link rel="canonical" href="https://boostpilot.pro/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://boostpilot.pro/">
+<meta property="og:site_name" content="BoostPilot">
+<meta property="og:title" content="BoostPilot | Automatic offers for Eldorado boost requests">
+<meta property="og:description" content="Sends your price, delivery time and message to new Eldorado boost requests, 24/7 even with your PC off. 3-day free trial.">
+<meta property="og:image" content="https://boostpilot.pro/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e1013'/%3E%3Cpath d='M8 23L16 8l8 15-8-4.3z' fill='%23ff7a1a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"
+} }
+</script>
+</head>
+<body class="is-intro">
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="bp-canvas" aria-hidden="true"></canvas>
+
+<!-- Intro: terminal lines are DOM, the 3D cell is on the canvas -->
+<div id="intro" class="intro" aria-hidden="true">
+  <div class="terminal" id="terminal"></div>
+  <button class="intro-skip" id="introSkip" type="button" tabindex="-1">Skip intro</button>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="bp-mark" viewBox="0 0 32 32"><path d="M8 23L16 8l8 15-8-4.3z" fill="currentColor"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="BoostPilot home"><svg class="mark" aria-hidden="true"><use href="#bp-mark"/></svg><span>BoostPilot</span></a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Menu"><span></span><span></span></button>
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <a href="#games">Games</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#features">Features</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#storefront">Your site</a>
+      <a href="#faq">FAQ</a>
+      <a href="#" data-discord hidden>Discord</a>
+      <a class="btn btn-sm btn-primary" href="#pricing" data-start>Get started</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<!-- HERO -->
+<section class="hero" id="top" data-section="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="dot"></span> Offer bot for Eldorado boost sellers</p>
+      <h1>Order lands.<br><span class="accent">Offer's gone.</span></h1>
+      <p class="lead">BoostPilot reads each new boost request on Eldorado, prices it from your own table and sends the offer and a personal message. With 24/7 mode it keeps going on our server, even with your PC off.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#pricing" data-start>Get started</a>
+        <a class="btn btn-ghost" href="#how">See how it works</a>
+      </div>
+      <ul class="facts" aria-label="BoostPilot at a glance">
+        <li><strong class="mono">24/7</strong><span>runs with your PC off</span></li>
+        <li><strong class="mono">13</strong><span>games, rank boost</span></li>
+        <li><strong class="mono">3 days</strong><span>free trial, no card</span></li>
+      </ul>
+      <dl class="live-stats" id="liveStats" hidden aria-label="Live numbers from BoostPilot users">
+        <div><dt>Offers sent</dt><dd class="mono" data-stat="offersSent"></dd></div>
+        <div><dt>Orders won</dt><dd class="mono" data-stat="ordersWon"></dd></div>
+      </dl>
+      <svg class="fallback-logo" aria-hidden="true"><use href="#bp-mark"/></svg>
+    </div>
+
+    <aside class="order glass" aria-label="Example of a live order being handled (sample data)">
+      <div class="order-head">
+        <span class="chip"><span class="dot live"></span> <span id="ocStatus">Request received</span></span>
+        <span class="mono tiny mute">Sample data</span>
+      </div>
+      <div class="order-game">Valorant <span class="mute">/ Rank Boost</span></div>
+      <div class="order-ranks">
+        <div class="rk"><span class="lbl">Current</span><strong id="ocFrom">Silver</strong></div>
+        <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="rk"><span class="lbl">Target</span><strong id="ocTo">Gold</strong></div>
+      </div>
+      <dl class="order-meta">
+        <div><dt>Mode</dt><dd id="ocMode">Solo</dd></div>
+        <div><dt>Server</dt><dd id="ocServer">EU</dd></div>
+        <div><dt>RR</dt><dd id="ocRR">42</dd></div>
+        <div><dt>Delivery</dt><dd id="ocEta">2 days</dd></div>
+      </dl>
+      <div class="order-price">
+        <span class="lbl">Your offer</span>
+        <span class="price mono">$<span id="ocPrice">0</span></span>
+      </div>
+      <div class="order-note"><span class="mute">Buyer note</span> <span id="ocNote">"Can you start tonight? Duo is fine."</span></div>
+      <div class="order-foot mono" id="ocSent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Offer sent in 1.2s</div>
+    </aside>
+  </div>
+</section>
+
+<!-- GAMES -->
+<section class="sec" id="games" data-section="games">
+  <div class="wrap">
+    <header class="sec-head" data-reveal>
+      <p class="eyebrow">Games</p>
+      <h2>13 games. One bot.</h2>
+    </header>
+  </div>
+  <div class="gring-stage" data-reveal>
+    <ul class="gring" style="--n:14" aria-label="Supported games">
+        <li class="gtile" style="--i:0"><img src="img/games/valorant.png" alt="" width="48" height="48" loading="lazy"><span>Valorant</span></li>
+        <li class="gtile" style="--i:1"><img src="img/games/lol.png" alt="" width="48" height="48" loading="lazy"><span>League of Legends</span></li>
+        <li class="gtile" style="--i:2"><img src="img/games/fortnite.png" alt="" width="48" height="48" loading="lazy"><span>Fortnite</span></li>
+        <li class="gtile" style="--i:3"><img src="img/games/rocket_league.png" alt="" width="48" height="48" loading="lazy"><span>Rocket League</span></li>
+        <li class="gtile" style="--i:4"><img src="img/games/overwatch.png" alt="" width="48" height="48" loading="lazy"><span>Overwatch 2</span></li>
+        <li class="gtile" style="--i:5"><img src="img/games/apex.png" alt="" width="48" height="48" loading="lazy"><span>Apex Legends</span></li>
+        <li class="gtile" style="--i:6"><img src="img/games/marvel_rivals.png" alt="" width="48" height="48" loading="lazy"><span>Marvel Rivals</span></li>
+        <li class="gtile" style="--i:7"><img src="img/games/r6.png" alt="" width="48" height="48" loading="lazy"><span>Rainbow Six Siege</span></li>
+        <li class="gtile" style="--i:8"><img src="img/games/dota2.png" alt="" width="48" height="48" loading="lazy"><span>Dota 2</span></li>
+        <li class="gtile" style="--i:9"><img src="img/games/brawl_stars.png" alt="" width="48" height="48" loading="lazy"><span>Brawl Stars</span></li>
+        <li class="gtile" style="--i:10"><img src="img/games/clash_royale.png" alt="" width="48" height="48" loading="lazy"><span>Clash Royale</span></li>
+        <li class="gtile" style="--i:11"><img src="img/games/eafc.png" alt="" width="48" height="48" loading="lazy"><span>EA FC</span></li>
+        <li class="gtile" style="--i:12"><img src="img/games/wow_forever.png" alt="" width="48" height="48" loading="lazy"><span>WoW Forever</span></li>
+        <li class="gtile soon" style="--i:13"><img src="img/games/cs2.png" alt="" width="48" height="48" loading="lazy"><span>Counter-Strike 2</span><em>Soon</em></li>
+    </ul>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="sec" id="how" data-section="how">
+  <div class="wrap">
+    <header class="sec-head" data-reveal>
+      <p class="eyebrow">How it works</p>
+      <h2>From request to offer, no tab switching</h2>
+    </header>
+    <ol class="steps" id="steps">
+      <li class="step glass" data-step>
+        <span class="num mono">01</span>
+        <h3>A new request appears</h3>
+        <p>BoostPilot runs inside your own Eldorado session in Chrome and watches for new boost requests that match your filters.</p>
+      </li>
+      <li class="step glass" data-step>
+        <span class="num mono">02</span>
+        <h3>The request is read</h3>
+        <p>It pulls out category, server, method (solo or duo), current rank, target rank and RR from the buyer's request.</p>
+      </li>
+      <li class="step glass" data-step>
+        <span class="num mono">03</span>
+        <h3>Your table sets the price</h3>
+        <p>Your rank-to-rank prices and rules decide the offer and the delivery time. Blocked words or a disabled server stop it before anything is sent.</p>
+      </li>
+      <li class="step glass" data-step>
+        <span class="num mono">04</span>
+        <h3>Offer and message go out</h3>
+        <p>The offer and a personal message are sent after a human-like random delay, within your daily limits and working hours.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="sec" id="why" data-section="games">
+  <div class="wrap">
+    <header class="sec-head" data-reveal>
+      <p class="eyebrow">Why BoostPilot</p>
+      <h2>Your PC sleeps. BoostPilot doesn't.</h2>
+      <p class="mute">A bot that lives only in a browser tab sends nothing at night, while you are at school or work, or after Chrome restarts. Those are hours of orders going to someone else.</p>
+    </header>
+    <div class="compare glass" data-reveal>
+      <table>
+        <thead><tr><th scope="col"></th><th scope="col">Bot in a browser tab</th><th scope="col" class="us">BoostPilot</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Reply time</th><td>Seconds, while the tab is open</td><td class="us">Seconds, after a short human-like delay</td></tr>
+          <tr><th scope="row">PC off or asleep</th><td>Stops</td><td class="us">Keeps sending (24/7 mode)</td></tr>
+          <tr><th scope="row">Chrome closed or restarted</th><td>Stops until you reopen it</td><td class="us">Keeps sending (24/7 mode)</td></tr>
+          <tr><th scope="row">Your Eldorado password</th><td>-</td><td class="us">Never asked; 24/7 uses an encrypted session you can revoke</td></tr>
+          <tr><th scope="row">Before you pay</th><td>-</td><td class="us">3-day free trial with every feature</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="sec" id="pricing" data-section="games">
+  <div class="wrap">
+    <header class="sec-head" data-reveal>
+      <p class="eyebrow">Plans</p>
+      <h2>Pricing</h2>
+      <p class="mute">Every new account starts with a 3-day free trial. No card needed.</p>
+    </header>
+    <div class="plans" id="plans"></div>
+    <p class="mute tiny pay-note">Pay with crypto (BTC, USDT, LTC and more through NOWPayments), confirmed automatically. Bitcoin sent directly or Eldorado balance are checked by hand. One-time payments: nothing renews on its own.</p>
+    <form class="checkout glass" id="checkout" hidden novalidate>
+      <h3>Pay for <span id="coPlan"></span></h3>
+      <fieldset class="co-methods" id="coMethods"><legend class="badge">Payment method</legend></fieldset>
+      <div class="co-pay" id="coPay" aria-live="polite"></div>
+      <label class="co-field"><span class="badge">Your BoostPilot account e-mail</span><input id="coEmail" type="email" autocomplete="email" required maxlength="254"></label>
+      <label class="co-field"><span class="badge" id="coRefLabel">Payment reference</span><input id="coRef" required minlength="3" maxlength="200" autocomplete="off"></label>
+      <p class="co-msg" id="coMsg" role="status"></p>
+      <div><button class="btn btn-primary" type="submit" id="coSend">I paid, notify</button></div>
+      <p class="mute tiny">We check each payment by hand. Once approved, your plan is extended from its current end date.</p>
+      <p class="mute tiny">By paying you agree to the <a href="terms.html">Terms</a> and the <a href="refund.html">Refund policy</a>.</p>
+    </form>
+  </div>
+</section>
+
+<!-- READ -->
+<section class="sec" id="read" data-section="read">
+  <div class="wrap">
+    <header class="sec-head" data-reveal>
+      <p class="eyebrow">It reads the order</p>
+      <h2>Buyers write messy. The bot gets the fields.</h2>
+    </header>
+    <div class="read-grid">
+      <div class="chat glass" data-reveal>
+        <div class="chat-title mono tiny mute">Buyer request</div>
+        <p class="bubble buyer">hi, need gold to platinum on EU, solo please. i'm on 40 rr. can you start today?</p>
+        <p class="bubble buyer">no account sharing issues right? thanks</p>
+      </div>
+      <div class="parsed glass" id="parsed" data-reveal>
+        <div class="chat-title mono tiny mute">Read by BoostPilot</div>
+        <dl class="fields">
+          <div class="field"><dt>Category</dt><dd>Rank Boost</dd></div>
+          <div class="field"><dt>Server</dt><dd>EU</dd></div>
+          <div class="field"><dt>Method</dt><dd>Solo</dd></div>
+          <div class="field"><dt>Current rank</dt><dd>Gold</dd></div>
+          <div class="field"><dt>Target rank</dt><dd>Platinum</dd></div>
+          <div class="field"><dt>RR</dt><dd>40</dd></div>
+        </dl>
+        <div class="offer field-offer" id="readOffer">
+          <div class="chat-title mono tiny mute">Sent by BoostPilot</div>
+          <div class="offer-top"><strong class="mono">$<span id="readPrice">0</span></strong><span class="mono mute">sample price</span></div>
+          <p class="bubble me">Hi! I can take Gold to Platinum on EU, solo. I'm ready to start today. Send me a message if you have questions.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICES -->
+<section class="sec" id="prices" data-section="prices">
+  <div class="wrap">
+    <header class="sec-head" data-reveal>
+      <p class="eyebrow">Your price table</p>
+      <h2>Iron to Radiant, priced your way</h2>
+      <p class="sub">Every rank-to-rank price is yours to set, solo and duo separately. The numbers below are a sample so you can see a lookup happen. Test your own with the price simulator.</p>
+    </header>
+    <div class="pt glass" data-reveal>
+      <div class="pt-bar">
+        <div class="seg" role="group" aria-label="Mode">
+          <button type="button" id="modeSolo" aria-pressed="true">Solo</button>
+          <button type="button" id="modeDuo" aria-pressed="false">Duo</button>
+        </div>
+        <p class="pt-result mono" aria-live="polite"><span id="ptFrom">Iron</span> <span class="mute">to</span> <span id="ptTo">Gold</span> <span class="mute">=</span> <strong class="accent">$<span id="ptPrice">0</span></strong></p>
+        <button class="btn btn-ghost btn-sm" type="button" id="ptRoll">Random pair</button>
+      </div>
+      <div class="pt-scroll" tabindex="0" role="region" aria-label="Sample rank price table, scrollable">
+        <table class="ptable" id="ptable"></table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="sec" id="features" data-section="prices">
+  <div class="wrap">
+    <header class="sec-head" data-reveal>
+      <p class="eyebrow">Features</p>
+      <h2>Rules you control, behavior you can predict</h2>
+    </header>
+    <div class="feat-grid">
+      <article class="feat glass" data-reveal><span class="tag mono">Rules</span><h3>Rule engine</h3><p>Your price table plus your own rules decide every offer. Nothing is sent that your rules do not allow.</p></article>
+      <article class="feat glass" data-reveal><span class="tag mono">Test</span><h3>Price simulator</h3><p>Pick a rank pair and mode and see the price and delivery time the bot would send, before any real request.</p></article>
+      <article class="feat glass" data-reveal><span class="tag mono">Filters</span><h3>Filters and blocked words</h3><p>Limit by rank range, switch servers and solo/duo on or off. If the buyer's text has a blocked word, no offer and no message go out.</p></article>
+      <article class="feat glass" data-reveal><span class="tag mono">Pace</span><h3>Human-like timing</h3><p>Random delays, daily limits and working hours. The extension makes few calls to Eldorado, waits between them and sends no cookies.</p></article>
+      <article class="feat glass" data-reveal><span class="tag mono">Chat</span><h3>Status card in your chat list</h3><p>A small card under each Eldorado conversation shows rank range, RR, method, time, price and whether it is Active, Won or Lost.</p></article>
+      <article class="feat glass" data-reveal><span class="tag mono">Dashboard</span><h3>Dashboard and analytics</h3><p>Control center, orders, chats, analytics such as acceptance rate, and your rules in one place.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section class="sec" id="dashboard" data-section="prices">
+  <div class="wrap">
+    <header class="sec-head" data-reveal>
+      <p class="eyebrow">Dashboard</p>
+      <h2>Your whole boost desk in one panel</h2>
+      <p class="sub">The bot works inside Eldorado. The dashboard is where you set it up, watch it and learn from it.</p>
+    </header>
+    <div class="dash glass" data-reveal>
+      <div class="dash-tabs" role="tablist" aria-label="Dashboard views">
+        <button type="button" role="tab" id="dt-1" aria-controls="dp-1" aria-selected="true">Control center</button>
+        <button type="button" role="tab" id="dt-2" aria-controls="dp-2" aria-selected="false" tabindex="-1">Orders</button>
+        <button type="button" role="tab" id="dt-3" aria-controls="dp-3" aria-selected="false" tabindex="-1">Analytics</button>
+        <button type="button" role="tab" id="dt-4" aria-controls="dp-4" aria-selected="false" tabindex="-1">Rules</button>
+      </div>
+      <div class="dash-body">
+        <div class="dash-pane" role="tabpanel" id="dp-1" aria-labelledby="dt-1">
+          <h3>Start, pause, stay in charge</h3>
+          <p>One switch turns the bot on or off. Set working hours and daily limits, and see what it did today without opening Eldorado.</p>
+          <ul class="ticks"><li>On/off and working hours</li><li>Daily offer limits</li><li>Live status of the extension</li></ul>
+        </div>
+        <div class="dash-pane" role="tabpanel" id="dp-2" aria-labelledby="dt-2" hidden>
+          <h3>Every request, every field</h3>
+          <p>Each order shows the rank pair, RR, method and server the bot read, the price it offered and the result: active, won or lost. Chats sit next to them, so you jump in when a buyer needs a human.</p>
+          <ul class="ticks"><li>Offer price and delivery time per order</li><li>Follow-up and thank-you messages</li><li>Buyer badge in the chat list</li></ul>
+        </div>
+        <div class="dash-pane" role="tabpanel" id="dp-3" aria-labelledby="dt-3" hidden>
+          <h3>Learn why offers win or lose</h3>
+          <p>Acceptance rate and results over time. On lost offers you can see the prices of other sellers that were in the request, so you know where you stand.</p>
+          <ul class="ticks"><li>Acceptance rate</li><li>Competitor analysis on lost offers</li><li>Price simulator to test changes first</li></ul>
+        </div>
+        <div class="dash-pane" role="tabpanel" id="dp-4" aria-labelledby="dt-4" hidden>
+          <h3>Your prices, your rules</h3>
+          <p>Fill in your rank by rank price table for solo and duo, then add rules on top: blocked words, server and method switches, rank-specific extras.</p>
+          <ul class="ticks"><li>Rank to rank price table, solo and duo</li><li>Blocked words and chain rules</li><li>Rank-specific extra options</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STOREFRONT -->
+<section class="sec" id="storefront" data-section="prices">
+  <div class="wrap shop">
+    <div data-reveal>
+      <p class="eyebrow">Storefront site</p>
+      <h2>Your own boosting site, next to the bot</h2>
+      <p class="sub">The bot wins the requests that are already on Eldorado. A site under your own brand brings buyers to your profile in the first place. We build it for you.</p>
+      <ul class="ticks">
+        <li>Your name, your colors, your domain</li>
+        <li>Rank calculator: buyers pick current and target rank and see a price estimate</li>
+        <li>Connected to your dashboard: the calculator uses your BoostPilot price table, so a price you change there changes on the site</li>
+        <li>Your Eldorado reviews and numbers as proof</li>
+        <li>Every button leads to your Eldorado profile. Orders and payment stay on Eldorado</li>
+      </ul>
+      <p class="shop-cta"><a class="btn btn-primary" href="#pricing" data-start>Ask for your site</a></p>
+    </div>
+    <figure class="browser glass" data-reveal>
+      <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span class="mono" data-shop-name>BoostPilot</span></div>
+      <iframe class="demo" src="demo/" title="Live preview of a storefront site" loading="lazy"></iframe>
+      <figcaption class="mono mute">Live preview, prices are read from a BoostPilot price table. <a href="demo/" target="_blank" rel="noopener">Open full size</a></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq" data-section="games">
+  <div class="wrap narrow">
+    <header class="sec-head" data-reveal>
+      <p class="eyebrow">FAQ</p>
+      <h2>Questions, answered straight</h2>
+    </header>
+    <div class="faq" data-reveal>
+      <details><summary>When does the bot act?</summary><div><p>When a new request that matches your filters appears and your rules allow an offer. It reads the request, prices it from your table, then sends the offer and message after a random delay, inside your daily limits and working hours.</p></div></details>
+      <details><summary>Is my Eldorado account safe?</summary><div><p>We can't promise that. BoostPilot works with your own session, makes few calls, waits between them and sends no cookies. It is still automation on a third-party site, so you use it at your own risk and should check Eldorado's rules yourself.</p></div></details>
+      <details><summary>Do I need Chrome?</summary><div><p>Yes, to set it up: BoostPilot is a Chrome extension that runs where you are signed in to Eldorado. With 24/7 mode the bot keeps running on our server, so your PC can be off.</p></div></details>
+      <details><summary>What does it not do?</summary><div><p>It does not deliver the boost, log in to game accounts or ask for your Eldorado password. It never sends an offer your rules do not allow, and it does not touch orders you already have. You stay in charge: pause it any time.</p></div></details>
+      <details><summary>Which games are supported?</summary><div><p>Rank boost (current rank to desired rank) for the 13 games listed above. Other boost types, like wins or coaching, are not supported yet.</p></div></details>
+      <details><summary>What happens if Eldorado changes its site?</summary><div><p>A request the bot cannot read is skipped, not guessed, so no wrong price goes out. The panel shows the error, and we ship a fix and post it on Discord.</p></div></details>
+      <details><summary>Where is my Eldorado session kept?</summary><div><p>Without 24/7 mode it never leaves your browser. With 24/7 mode the session (never your password) is stored encrypted on our server and deleted when you turn 24/7 off. See the <a href="privacy.html">Privacy policy</a>.</p></div></details>
+      <details><summary>How do I pay, and does it renew?</summary><div><p>Crypto through NOWPayments is confirmed automatically. Bitcoin sent directly or Eldorado balance are checked by hand. Every plan is a one-time payment and is added to your current end date; nothing renews on its own.</p></div></details>
+      <details><summary>Can I stop it from messaging some buyers?</summary><div><p>Yes. Add blocked words: if one appears in the buyer's text, no offer and no message are sent. You can also turn servers and solo/duo on or off, and set a rank range.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- SETUP -->
+<section class="sec" id="setup" data-section="how">
+  <div class="wrap">
+    <header class="sec-head" data-reveal>
+      <p class="eyebrow">Setup</p>
+      <h2>Running in about ten minutes</h2>
+      <p class="mute">You need a desktop Chrome and your Eldorado seller account.</p>
+    </header>
+    <ol class="steps">
+      <li class="step glass" data-step><span class="num mono">01</span><h3>Create your account</h3><p>Sign up in the BoostPilot panel. Your 3-day free trial starts right away, no card needed.</p></li>
+      <li class="step glass" data-step><span class="num mono">02</span><h3>Add the extension</h3><p>Install the BoostPilot extension in the Chrome where you are signed in to Eldorado.</p></li>
+      <li class="step glass" data-step><span class="num mono">03</span><h3>Pair it</h3><p>Copy your token from the panel and paste it into the extension. It checks the connection for you.</p></li>
+      <li class="step glass" data-step><span class="num mono">04</span><h3>Set your prices and start</h3><p>Fill in your rank-to-rank table, filters and message, then turn on 24/7 mode if you want it to run with your PC off.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="sec cta" id="cta" data-section="cta">
+  <div class="wrap">
+    <div class="cta-box glass" data-reveal>
+      <h2>Be first in the chat,<br><span class="accent">every time.</span></h2>
+      <p class="sub">Set your table once. BoostPilot handles the first reply.</p>
+      <div class="cta-row center">
+        <a class="btn btn-primary" href="#pricing" data-start>Get started</a>
+        <a class="btn btn-ghost" href="#" data-discord hidden>Join Discord</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="brand" href="#top"><svg class="mark" aria-hidden="true"><use href="#bp-mark"/></svg><span>BoostPilot</span></a>
+    <p class="mute">Not affiliated with Eldorado.gg. Contact: <a href="mailto:support@boostpilot.pro">support@boostpilot.pro</a></p>
+    <nav class="foot-links" aria-label="Footer"><a href="#how">How it works</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="refund.html">Refunds</a></nav>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

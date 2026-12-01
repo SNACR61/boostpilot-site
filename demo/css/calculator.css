@@ -1,0 +1,48 @@
+#calculator{padding:72px 16px}
+.vc{max-width:1100px;margin:0 auto}
+.vc-title{font-family:var(--font-head);font-size:clamp(28px,5vw,44px);margin:0 0 6px;text-transform:uppercase;letter-spacing:.02em}
+.vc-title em{font-style:normal;color:var(--neon);text-shadow:var(--glow)}
+.vc-sub{color:var(--muted);margin:0 0 28px}
+.vc-grid{display:grid;grid-template-columns:1fr 340px;gap:20px;align-items:start}
+.vc-main{display:grid;gap:16px;min-width:0}
+.vc-box,.vc-sum{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.vc-box h3{font-family:var(--font-head);font-size:15px;margin:0 0 12px;text-transform:uppercase;letter-spacing:.06em;display:flex;justify-content:space-between;gap:8px}
+.vc-box h3 b{color:var(--neon)}
+.vc-tiers{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.vc-chip{background:var(--surface-2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;font:600 12px var(--font-head);transition:border-color .2s,box-shadow .2s,transform .2s}
+.vc-chip i{width:26px;height:26px;background:var(--c);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);opacity:.8}
+.vc-chip:hover{transform:translateY(-2px);border-color:var(--c)}
+.vc-chip.on{border-color:var(--c);box-shadow:0 0 16px -2px var(--c),inset 0 0 12px -6px var(--c)}
+.vc-chip.on i{opacity:1;filter:drop-shadow(0 0 6px var(--c))}
+.vc-divs{display:flex;gap:8px;margin-top:10px}
+.vc-divs[hidden]{display:none}
+.vc-div{flex:1;background:var(--surface-2);border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:8px 0;cursor:pointer;font:700 14px var(--font-head);transition:.2s}
+.vc-div.on{color:var(--bg);background:var(--neon);border-color:var(--neon);box-shadow:var(--glow)}
+.vc-chip:focus-visible,.vc-div:focus-visible,.vc-go:focus-visible,.vc-ex input:focus-visible+.vc-tick{outline:2px solid var(--neon);outline-offset:2px}
+.vc-extras{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.vc-ex{display:flex;align-items:center;gap:10px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px;cursor:pointer;position:relative}
+.vc-ex input{position:absolute;opacity:0}
+.vc-tick{width:18px;height:18px;flex:none;border:2px solid var(--line);border-radius:5px;transition:.2s}
+.vc-ex input:checked+.vc-tick{background:var(--green);border-color:var(--green);box-shadow:0 0 10px var(--green)}
+.vc-exl{flex:1;font-size:14px}
+.vc-exm{color:var(--pink);font:700 13px var(--font-head)}
+.vc-sum{position:sticky;top:20px;border-color:rgba(255,122,26,.4);box-shadow:var(--glow)}
+.vc-sum.bad{border-color:var(--pink);box-shadow:0 0 24px rgba(255,77,46,.3)}
+.vc-err{background:rgba(255,77,46,.12);color:var(--pink);border-radius:8px;padding:10px;font-size:13px;margin-bottom:12px}
+.vc-err[hidden]{display:none}
+.vc-route{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font:700 15px var(--font-head);margin-bottom:14px}
+.vc-route i{color:var(--muted);font-style:normal}
+.vc-total small,.vc-time small{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.vc-total strong{font:700 44px/1.1 var(--font-head);color:var(--neon);text-shadow:var(--glow);font-variant-numeric:tabular-nums}
+.vc-time{margin-top:10px}
+.vc-time strong{font:700 22px var(--font-head);color:var(--violet);font-variant-numeric:tabular-nums}
+.vc-bd{list-style:none;padding:12px 0 0;margin:14px 0;border-top:1px dashed var(--line);display:grid;gap:6px;font-size:14px}
+.vc-bd li{display:flex;justify-content:space-between;color:var(--muted)}
+.vc-bd b{color:var(--text);font-variant-numeric:tabular-nums}
+.vc-go{width:100%;border:0;border-radius:10px;padding:14px;cursor:pointer;font:700 15px var(--font-head);text-transform:uppercase;letter-spacing:.06em;color:var(--bg);background:linear-gradient(90deg,var(--neon),var(--violet));transition:transform .2s,box-shadow .2s}
+.vc-go:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 0 28px rgba(255,122,26,.5)}
+.vc-go:disabled{opacity:.4;cursor:not-allowed}
+@media (max-width:860px){.vc-grid{grid-template-columns:1fr}.vc-sum{position:static}}
+@media (max-width:420px){#calculator{padding:48px 12px}.vc-tiers{grid-template-columns:repeat(3,1fr)}.vc-total strong{font-size:36px}.vc-extras{grid-template-columns:1fr}}
+
+.vc-chip i{display:none}.vc-chip img{margin:0 0 4px;width:30px;height:30px}
