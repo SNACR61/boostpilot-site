@@ -234,6 +234,8 @@ body.is-intro .nav,body.is-intro main,body.is-intro .foot{opacity:0;visibility:h
 .dash-body{padding:clamp(22px,4vw,44px);min-height:250px}
 .dash-pane h3{font-size:clamp(1.4rem,3vw,2rem)}
 .dash-pane p{color:#c9cdd3;margin-top:12px;max-width:42rem}
+.dash-shot{margin:24px 0 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#111}
+.dash-shot img{display:block;width:100%;height:auto}
 .ticks{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
 .ticks li{padding-left:28px;position:relative}
 .ticks li:before{content:"";position:absolute;left:4px;top:.5em;width:10px;height:6px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}

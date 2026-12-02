@@ -27,6 +27,7 @@
   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"
 } }
 </script>
+<script data-goatcounter="https://boostpilot.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body class="is-intro">
 <a class="skip" href="#main">Skip to content</a>
@@ -49,9 +50,9 @@
     <nav class="nav-links" id="navLinks" aria-label="Primary">
       <a href="#games">Games</a>
       <a href="#how">How it works</a>
+      <a href="#dashboard">Dashboard</a>
       <a href="#pricing">Pricing</a>
       <a href="#features">Features</a>
-      <a href="#dashboard">Dashboard</a>
       <a href="#storefront">Your site</a>
       <a href="#faq">FAQ</a>
       <a href="#" data-discord hidden>Discord</a>
@@ -171,6 +172,62 @@
   </div>
 </section>
 
+<!-- DASHBOARD -->
+<section class="sec" id="dashboard" data-section="prices">
+  <div class="wrap">
+    <header class="sec-head" data-reveal>
+      <p class="eyebrow">Dashboard</p>
+      <h2>Your whole boost desk in one panel</h2>
+      <p class="sub">A bot that only sends offers leaves you guessing. BoostPilot also tells you what the rest of the market charges, why you lost a job and which price would have won it. The bot works inside Eldorado; the panel is where you set it up, watch it and get better at pricing.</p>
+    </header>
+    <div class="dash glass" data-reveal>
+      <div class="dash-tabs" role="tablist" aria-label="Dashboard views">
+        <button type="button" role="tab" id="dt-1" aria-controls="dp-1" aria-selected="true">Market &amp; competitors</button>
+        <button type="button" role="tab" id="dt-2" aria-controls="dp-2" aria-selected="false" tabindex="-1">Price table</button>
+        <button type="button" role="tab" id="dt-3" aria-controls="dp-3" aria-selected="false" tabindex="-1">Chat</button>
+        <button type="button" role="tab" id="dt-4" aria-controls="dp-4" aria-selected="false" tabindex="-1">Analytics</button>
+        <button type="button" role="tab" id="dt-5" aria-controls="dp-5" aria-selected="false" tabindex="-1">Control center</button>
+      </div>
+      <div class="dash-body">
+        <div class="dash-pane" role="tabpanel" id="dp-1" aria-labelledby="dt-1">
+          <h3>See what other sellers charge</h3>
+          <p>When you lose an offer, the extension reads the other offers Eldorado showed on that request and stores their prices. The panel compares them with yours: your average price, the average lowest competitor and the average median competitor, plus a plain sentence such as "someone bid lower than you on 96% of the jobs".</p>
+          <p>The market table breaks it down per rank step. For each step, like Gold 2 → Gold 3, you see the market median, the lowest offer, your price and how many percent you are above or below. You know exactly where you are too expensive and where you leave money on the table.</p>
+          <ul class="ticks"><li>Competitor prices read from every lost offer</li><li>Market median and lowest price per rank step</li><li>Your difference to the market in percent</li><li>Tells you when a loss was not about price, but about delivery time or rating</li></ul>
+          <figure class="dash-shot"><img src="img/panel/market.png" width="1730" height="1415" alt="BoostPilot competitor analysis: your average price against the lowest and median competitor, and a market table per rank step" loading="lazy" decoding="async"></figure>
+        </div>
+        <div class="dash-pane" role="tabpanel" id="dp-2" aria-labelledby="dt-2" hidden>
+          <h3>Price from the market, in one click</h3>
+          <p>Set a price for every rank step, solo and duo separately. Under each cell you see the current market price for that step. "Fill from market price" sets the steps that have data to the market median, so your table follows the market without guesswork.</p>
+          <p>The price simulator next to the table shows the exact offer, delivery time and buyer message the bot would send for any request, before a real one comes in. A price mode (cheap −12%, normal, premium +12% or custom) shifts every price at once when the market moves, and a floor price makes sure no offer goes below what you accept.</p>
+          <ul class="ticks"><li>Market price under every cell</li><li>Fill the table from the market median</li><li>Price modes and a floor price</li><li>Live simulator: price, time and message</li></ul>
+          <figure class="dash-shot"><img src="img/panel/rules.png" width="1750" height="1560" alt="BoostPilot rank price table with market prices under each cell, next to the live price simulator" loading="lazy" decoding="async"></figure>
+        </div>
+        <div class="dash-pane" role="tabpanel" id="dp-3" aria-labelledby="dt-3" hidden>
+          <h3>Every buyer chat, with the order on top</h3>
+          <p>Your Eldorado conversations sync to the panel. Open one and the request it belongs to sits on top: current and desired rank, mode, server, delivery time, the price you offered and whether you won it. You answer without hunting for the order.</p>
+          <p>Reply from the panel or with one tap on a saved template. Buyers who already bought get a badge in the chat list, and follow-up and thank-you messages can go out on their own.</p>
+          <ul class="ticks"><li>Order card above each conversation</li><li>Reply templates, saved from what you write</li><li>Won buyers marked in the list</li><li>Automatic follow-up and thank-you messages</li></ul>
+          <figure class="dash-shot"><img src="img/panel/chat.png" width="1740" height="1425" alt="BoostPilot chat: a buyer conversation about Gold 2 to Platinum 1 duo, with the won order card on top and reply templates below" loading="lazy" decoding="async"></figure>
+        </div>
+        <div class="dash-pane" role="tabpanel" id="dp-4" aria-labelledby="dt-4" hidden>
+          <h3>Know what works</h3>
+          <p>Offers sent, offers won, amount won and average offer at a glance, for today, 7 or 30 days. Win rate, daily sends and earnings, wins per category and your busiest hours show where your orders come from.</p>
+          <p>"Why didn't we bid?" lists every request the bot skipped and the reason: rank outside your range, too many competing offers, a blocked word, a daily limit. If you miss jobs, you see which rule to change.</p>
+          <ul class="ticks"><li>Win rate and earnings over time</li><li>Best hours and categories</li><li>Skipped requests with the reason</li></ul>
+          <figure class="dash-shot"><img src="img/panel/analytics.png" width="1730" height="780" alt="BoostPilot analytics: offers sent, offers won, amount won, average offer and win rate" loading="lazy" decoding="async"></figure>
+        </div>
+        <div class="dash-pane" role="tabpanel" id="dp-5" aria-labelledby="dt-5" hidden>
+          <h3>Start, pause, stay in charge</h3>
+          <p>One switch turns the bot on or off, or runs it for 1, 4 or 12 hours and stops by itself. Working hours, daily and hourly limits and a random delay keep the pace human. Ready presets (aggressive, balanced, profit) set prices, limits and the competitor filter in one go.</p>
+          <ul class="ticks"><li>On/off and timed runs</li><li>Working hours, daily and hourly limits</li><li>Skip requests with too many competing offers</li><li>Live status of the extension</li></ul>
+          <figure class="dash-shot"><img src="img/panel/control.png" width="1182" height="555" alt="BoostPilot control center: bot running, with 1, 4 and 12 hour timers" loading="lazy" decoding="async"></figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- WHY -->
 <section class="sec" id="why" data-section="games">
   <div class="wrap">
@@ -186,6 +243,8 @@
           <tr><th scope="row">Reply time</th><td>Seconds, while the tab is open</td><td class="us">Seconds, after a short human-like delay</td></tr>
           <tr><th scope="row">PC off or asleep</th><td>Stops</td><td class="us">Keeps sending (24/7 mode)</td></tr>
           <tr><th scope="row">Chrome closed or restarted</th><td>Stops until you reopen it</td><td class="us">Keeps sending (24/7 mode)</td></tr>
+          <tr><th scope="row">Competitor prices</th><td>-</td><td class="us">Read from every lost offer, per rank step</td></tr>
+          <tr><th scope="row">Pricing</th><td>A fixed table you guess</td><td class="us">Market price under every cell, one-click fill</td></tr>
           <tr><th scope="row">Your Eldorado password</th><td>-</td><td class="us">Never asked; 24/7 uses an encrypted session you can revoke</td></tr>
           <tr><th scope="row">Before you pay</th><td>-</td><td class="us">3-day free trial with every feature</td></tr>
         </tbody>
@@ -203,7 +262,7 @@
       <p class="mute">Every new account starts with a 3-day free trial. No card needed.</p>
     </header>
     <div class="plans" id="plans"></div>
-    <p class="mute tiny pay-note">Pay with crypto (BTC, USDT, LTC and more through NOWPayments), confirmed automatically. Bitcoin sent directly or Eldorado balance are checked by hand. One-time payments: nothing renews on its own.</p>
+    <p class="mute tiny pay-note">Pay with crypto (BTC, USDT, LTC and more through NOWPayments), confirmed automatically. Paying in Bitcoin directly or with Eldorado balance? Open a ticket on our Discord. One-time payments: nothing renews on its own.</p>
     <form class="checkout glass" id="checkout" hidden novalidate>
       <h3>Pay for <span id="coPlan"></span></h3>
       <fieldset class="co-methods" id="coMethods"><legend class="badge">Payment method</legend></fieldset>
@@ -288,48 +347,7 @@
       <article class="feat glass" data-reveal><span class="tag mono">Filters</span><h3>Filters and blocked words</h3><p>Limit by rank range, switch servers and solo/duo on or off. If the buyer's text has a blocked word, no offer and no message go out.</p></article>
       <article class="feat glass" data-reveal><span class="tag mono">Pace</span><h3>Human-like timing</h3><p>Random delays, daily limits and working hours. The extension makes few calls to Eldorado, waits between them and sends no cookies.</p></article>
       <article class="feat glass" data-reveal><span class="tag mono">Chat</span><h3>Status card in your chat list</h3><p>A small card under each Eldorado conversation shows rank range, RR, method, time, price and whether it is Active, Won or Lost.</p></article>
-      <article class="feat glass" data-reveal><span class="tag mono">Dashboard</span><h3>Dashboard and analytics</h3><p>Control center, orders, chats, analytics such as acceptance rate, and your rules in one place.</p></article>
-    </div>
-  </div>
-</section>
-
-<!-- DASHBOARD -->
-<section class="sec" id="dashboard" data-section="prices">
-  <div class="wrap">
-    <header class="sec-head" data-reveal>
-      <p class="eyebrow">Dashboard</p>
-      <h2>Your whole boost desk in one panel</h2>
-      <p class="sub">The bot works inside Eldorado. The dashboard is where you set it up, watch it and learn from it.</p>
-    </header>
-    <div class="dash glass" data-reveal>
-      <div class="dash-tabs" role="tablist" aria-label="Dashboard views">
-        <button type="button" role="tab" id="dt-1" aria-controls="dp-1" aria-selected="true">Control center</button>
-        <button type="button" role="tab" id="dt-2" aria-controls="dp-2" aria-selected="false" tabindex="-1">Orders</button>
-        <button type="button" role="tab" id="dt-3" aria-controls="dp-3" aria-selected="false" tabindex="-1">Analytics</button>
-        <button type="button" role="tab" id="dt-4" aria-controls="dp-4" aria-selected="false" tabindex="-1">Rules</button>
-      </div>
-      <div class="dash-body">
-        <div class="dash-pane" role="tabpanel" id="dp-1" aria-labelledby="dt-1">
-          <h3>Start, pause, stay in charge</h3>
-          <p>One switch turns the bot on or off. Set working hours and daily limits, and see what it did today without opening Eldorado.</p>
-          <ul class="ticks"><li>On/off and working hours</li><li>Daily offer limits</li><li>Live status of the extension</li></ul>
-        </div>
-        <div class="dash-pane" role="tabpanel" id="dp-2" aria-labelledby="dt-2" hidden>
-          <h3>Every request, every field</h3>
-          <p>Each order shows the rank pair, RR, method and server the bot read, the price it offered and the result: active, won or lost. Chats sit next to them, so you jump in when a buyer needs a human.</p>
-          <ul class="ticks"><li>Offer price and delivery time per order</li><li>Follow-up and thank-you messages</li><li>Buyer badge in the chat list</li></ul>
-        </div>
-        <div class="dash-pane" role="tabpanel" id="dp-3" aria-labelledby="dt-3" hidden>
-          <h3>Learn why offers win or lose</h3>
-          <p>Acceptance rate and results over time. On lost offers you can see the prices of other sellers that were in the request, so you know where you stand.</p>
-          <ul class="ticks"><li>Acceptance rate</li><li>Competitor analysis on lost offers</li><li>Price simulator to test changes first</li></ul>
-        </div>
-        <div class="dash-pane" role="tabpanel" id="dp-4" aria-labelledby="dt-4" hidden>
-          <h3>Your prices, your rules</h3>
-          <p>Fill in your rank by rank price table for solo and duo, then add rules on top: blocked words, server and method switches, rank-specific extras.</p>
-          <ul class="ticks"><li>Rank to rank price table, solo and duo</li><li>Blocked words and chain rules</li><li>Rank-specific extra options</li></ul>
-        </div>
-      </div>
+      <article class="feat glass" data-reveal><span class="tag mono">Market</span><h3>Competitor and market analysis</h3><p>Every lost offer records what other sellers charged. You see the market median and lowest price per rank step, how far you are above or below, and can fill your table from the market in one click.</p></article>
     </div>
   </div>
 </section>
@@ -373,7 +391,7 @@
       <details><summary>Which games are supported?</summary><div><p>Rank boost (current rank to desired rank) for the 13 games listed above. Other boost types, like wins or coaching, are not supported yet.</p></div></details>
       <details><summary>What happens if Eldorado changes its site?</summary><div><p>A request the bot cannot read is skipped, not guessed, so no wrong price goes out. The panel shows the error, and we ship a fix and post it on Discord.</p></div></details>
       <details><summary>Where is my Eldorado session kept?</summary><div><p>Without 24/7 mode it never leaves your browser. With 24/7 mode the session (never your password) is stored encrypted on our server and deleted when you turn 24/7 off. See the <a href="privacy.html">Privacy policy</a>.</p></div></details>
-      <details><summary>How do I pay, and does it renew?</summary><div><p>Crypto through NOWPayments is confirmed automatically. Bitcoin sent directly or Eldorado balance are checked by hand. Every plan is a one-time payment and is added to your current end date; nothing renews on its own.</p></div></details>
+      <details><summary>How do I pay, and does it renew?</summary><div><p>Crypto through NOWPayments is confirmed automatically. For Bitcoin sent directly or Eldorado balance, open a ticket on our Discord and we activate your plan after checking the payment. Every plan is a one-time payment and is added to your current end date; nothing renews on its own.</p></div></details>
       <details><summary>Can I stop it from messaging some buyers?</summary><div><p>Yes. Add blocked words: if one appears in the buyer's text, no offer and no message are sent. You can also turn servers and solo/duo on or off, and set a rank range.</p></div></details>
     </div>
   </div>

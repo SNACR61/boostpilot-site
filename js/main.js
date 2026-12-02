@@ -3,7 +3,7 @@ const SETTINGS = {
   DISCORD: "https://discord.gg/R9htBDcbKC",   // e.g. "https://discord.gg/xxxx" (Discord links stay hidden while empty)
   CHECKOUT: "",  // purchase / install URL for "Get started" (falls back to #pricing)
   SHOP_NAME: "BoostPilot", // sample shop name shown in the storefront preview
-  API: "http://127.0.0.1:4000", // panel API (plans, payment details, "I paid" notices); real host on deploy
+  API: "https://api.boostpilot.pro", // panel API; until the VDS is up the fetch fails and static pricing shows
   STATS_MIN: 100, // live counters show once this many offers were sent
   PANEL: "https://discord.gg/R9htBDcbKC", // shortcut: Discord until the VDS panel exists, then panel URL
 };
@@ -51,7 +51,7 @@ const SETTINGS = {
   /* plan cards; same numbers as packages/core/src/billing.ts, used while the API is out of reach */
   const PLANS = {
     options: [{ id: "week", days: 7, usdCents: 600 }, { id: "month", days: 30, usdCents: 2000 }, { id: "quarter", days: 90, usdCents: 5000 }],
-    founder: { spots: 15, option: "month", usdCents: 1500, left: 15 },
+    founder: { spots: 15, prices: { month: 1500, quarter: 4500 }, left: 15 },
   };
   const usd = (c) => `$${(c / 100).toFixed(c % 100 ? 2 : 0)}`;
   const NAME = { week: "1 week", month: "1 month", quarter: "3 months" };
@@ -63,11 +63,11 @@ const SETTINGS = {
   const planCards = (options, founder, button) => {
     const month = options.find((o) => o.id === "month");
     return options.map((o) => {
-      const f = founder && founder.left > 0 && founder.option === o.id;
+      const fc = founder && founder.left > 0 ? founder.prices[o.id] : undefined, f = fc !== undefined;
       const save = month && o.days > month.days ? Math.round((1 - o.usdCents / (month.usdCents * o.days / month.days)) * 100) : 0;
-      const price = f ? `${usd(founder.usdCents)}<span class="mute tiny"> first month, then ${usd(o.usdCents)}</span>` : `${usd(o.usdCents)}<span class="mute tiny"> / ${o.days} days</span>`;
+      const price = f ? `${usd(fc)}<span class="mute tiny"> first ${o.id === "month" ? "month" : "3 months"}, then ${usd(o.usdCents)}</span>` : `${usd(o.usdCents)}<span class="mute tiny"> / ${o.days} days</span>`;
       const tag = f ? `<span class="badge">Founder price: ${founder.left} of ${founder.spots} spots left</span>` : save > 0 ? `<span class="badge">Save ${save}%</span>` : "";
-      return `<article class="plan glass">${tag}<h3>${esc(NAME[o.id] || o.label)}</h3><div class="p">${price}</div><ul><li>About ${usd(Math.round((f ? founder.usdCents : o.usdCents) / o.days))} a day</li><li>Every feature, one plan</li><li>24/7 server mode included</li></ul>${button(o)}</article>`;
+      return `<article class="plan glass">${tag}<h3>${esc(NAME[o.id] || o.label)}</h3><div class="p">${price}</div><ul><li>About ${usd(Math.round((f ? fc : o.usdCents) / o.days))} a day</li><li>Every feature, one plan</li><li>24/7 server mode included</li></ul>${button(o)}</article>`;
     }).join("");
   };
   // API down: same cards, the button leads to the free trial
@@ -308,8 +308,8 @@ const SETTINGS = {
 
         $("#plans").innerHTML = planCards(options, founder, (o) => `<button class="btn btn-primary" type="button" data-plan="${esc(o.id)}">Buy ${esc(NAME[o.id] || o.label)}</button>`);
     // the server decides who gets the founder price; a renewal pays the normal price
-    const isFounder = () => founder && founder.left > 0 && founder.option === plan.id;
-    const price = () => isFounder() ? `${usd(founder.usdCents)} (first payment) or ${usd(plan.usdCents)}` : usd(plan.usdCents);
+    const isFounder = () => founder && founder.left > 0 && founder.prices[plan.id] !== undefined;
+    const price = () => isFounder() ? `${usd(founder.prices[plan.id])} (first payment) or ${usd(plan.usdCents)}` : usd(plan.usdCents);
     $("#coMethods").insertAdjacentHTML("beforeend", methods.map((m, i) => `<label class="co-method"><input type="radio" name="coMethod" value="${esc(m)}"${i ? "" : " checked"}> ${esc(LABEL[m] || m)}</label>`).join(""));
 
     const copyBtn = (t) => `<button class="btn btn-ghost btn-sm" type="button" data-copy="${esc(t)}">Copy</button>`;
