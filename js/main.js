@@ -1,12 +1,12 @@
 /* ===== SETTINGS: fill these in ===== */
 const SETTINGS = {
   DISCORD: "https://discord.gg/R9htBDcbKC",   // e.g. "https://discord.gg/xxxx" (Discord links stay hidden while empty)
-  CHECKOUT: "",  // purchase / install URL for "Get started" (falls back to #pricing)
+  CHECKOUT: "https://panel.boostpilot.pro/kayit",  // purchase / install URL for "Get started" (falls back to #pricing)
   SHOP_NAME: "BoostPilot", // sample shop name shown in the storefront preview
   API: "https://api.boostpilot.pro", // panel API; until the VDS is up the fetch fails and static pricing shows
   STATS_MIN: 100, // live counters show once this many offers were sent
   WINS_MIN: 20, // ...and this many were won; a 5-win record would hurt more than it sells
-  PANEL: "https://discord.gg/R9htBDcbKC", // shortcut: Discord until the VDS panel exists, then panel URL
+  PANEL: "https://panel.boostpilot.pro/kayit", // where a new seller creates the account
 };
 /* ==================================== */
 
