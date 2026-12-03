@@ -82,6 +82,10 @@
         <div><dt>Offers sent</dt><dd class="mono" data-stat="offersSent"></dd></div>
         <div><dt>Orders won</dt><dd class="mono" data-stat="ordersWon"></dd></div>
       </dl>
+      <div class="live-wins" id="liveWins" hidden>
+        <p class="live-wins__title"><span class="dot live"></span> Won by BoostPilot sellers</p>
+        <ul id="liveWinsList"></ul>
+      </div>
       <svg class="fallback-logo" aria-hidden="true"><use href="#bp-mark"/></svg>
     </div>
 
@@ -261,7 +265,7 @@
       <h2>Pricing</h2>
       <p class="mute">Every new account starts with a 3-day free trial. No card needed.</p>
     </header>
-    <div class="plans" id="plans"></div>
+    <div class="plan-groups" id="plans"></div>
     <p class="mute tiny pay-note">Pay with crypto (BTC, USDT, LTC and more through NOWPayments), confirmed automatically. Paying in Bitcoin directly or with Eldorado balance? Open a ticket on our Discord. One-time payments: nothing renews on its own.</p>
     <form class="checkout glass" id="checkout" hidden novalidate>
       <h3>Pay for <span id="coPlan"></span></h3>

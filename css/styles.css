@@ -166,6 +166,9 @@ body.is-intro .nav,body.is-intro main,body.is-intro .foot{opacity:0;visibility:h
 .game.on .badge{color:var(--accent)}
 
 /* plans */
+.plan-groups{display:grid;gap:40px}
+.plan-group__title{font-size:1.5rem;margin:0 0 4px}
+.plan-group > .mute{margin:0 0 16px}
 .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
 .plan{padding:28px;display:flex;flex-direction:column;gap:14px}
 .plan .p{font:700 2.4rem var(--f-mono);color:var(--gold)}
@@ -272,6 +275,12 @@ body.is-intro .nav,body.is-intro main,body.is-intro .foot{opacity:0;visibility:h
 .live-stats[hidden]{display:none}
 .live-stats dt{font-size:.78rem;color:var(--mute)}
 .live-stats dd{margin:2px 0 0;font-size:1.35rem;font-weight:700}
+.live-wins{margin-top:18px;max-width:440px}
+.live-wins[hidden]{display:none}
+.live-wins__title{display:flex;align-items:center;gap:8px;font-size:.78rem;color:var(--mute);margin:0 0 8px}
+.live-wins ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.live-wins li{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:baseline;font-size:.88rem;padding:6px 10px;border:1px solid var(--line);border-radius:10px}
+.live-wins li span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 /* hero facts */
 .facts{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 28px}

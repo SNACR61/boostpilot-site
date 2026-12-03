@@ -5,6 +5,7 @@ const SETTINGS = {
   SHOP_NAME: "BoostPilot", // sample shop name shown in the storefront preview
   API: "https://api.boostpilot.pro", // panel API; until the VDS is up the fetch fails and static pricing shows
   STATS_MIN: 100, // live counters show once this many offers were sent
+  WINS_MIN: 20, // ...and this many were won; a 5-win record would hurt more than it sells
   PANEL: "https://discord.gg/R9htBDcbKC", // shortcut: Discord until the VDS panel exists, then panel URL
 };
 /* ==================================== */
@@ -50,26 +51,36 @@ const SETTINGS = {
 
   /* plan cards; same numbers as packages/core/src/billing.ts, used while the API is out of reach */
   const PLANS = {
-    options: [{ id: "week", days: 7, usdCents: 600 }, { id: "month", days: 30, usdCents: 2000 }, { id: "quarter", days: 90, usdCents: 5000 }],
-    founder: { spots: 15, prices: { month: 1500, quarter: 4500 }, left: 15 },
+    options: [
+      { id: "c-week", plan: "standard", days: 7, usdCents: 500 }, { id: "c-month", plan: "standard", days: 30, usdCents: 1500 }, { id: "c-quarter", plan: "standard", days: 90, usdCents: 4000 },
+      { id: "week", plan: "pro", days: 7, usdCents: 600 }, { id: "month", plan: "pro", days: 30, usdCents: 2000 }, { id: "quarter", plan: "pro", days: 90, usdCents: 5000 },
+    ],
+    founder: { spots: 15, prices: { month: 1500, quarter: 4500, "c-month": 1125, "c-quarter": 3000 }, left: 15 },
   };
   const usd = (c) => `$${(c / 100).toFixed(c % 100 ? 2 : 0)}`;
-  const NAME = { week: "1 week", month: "1 month", quarter: "3 months" };
+  const NAME = { "c-week": "Client · 1 week", "c-month": "Client · 1 month", "c-quarter": "Client · 3 months", week: "24/7 · 1 week", month: "24/7 · 1 month", quarter: "24/7 · 3 months" };
+  const PACKAGES = [
+    { plan: "standard", title: "Client", lead: "The extension sends offers while your PC and Chrome are on.", perks: ["Every bot feature", "Runs in your own browser"] },
+    { plan: "pro", title: "24/7 Server", lead: "Everything in Client, and our server keeps sending with your PC off.", perks: ["Every bot feature", "24/7 server mode: PC can be off"] },
+  ];
   // FAQ structured data from the visible answers, so the two never drift apart
   const faqLd = document.createElement("script");
   faqLd.type = "application/ld+json";
   faqLd.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: [...document.querySelectorAll("#faq details")].map((d) => ({ "@type": "Question", name: d.querySelector("summary").textContent, acceptedAnswer: { "@type": "Answer", text: d.querySelector("div").textContent } })) });
   document.head.append(faqLd);
-  const planCards = (options, founder, button) => {
-    const month = options.find((o) => o.id === "month");
-    return options.map((o) => {
+  const planCards = (options, founder, button) => PACKAGES.map((pk) => {
+    const own = options.filter((o) => (o.plan || "pro") === pk.plan);
+    if (!own.length) return "";
+    const month = own.find((o) => o.days === 30);
+    const cards = own.map((o) => {
       const fc = founder && founder.left > 0 ? founder.prices[o.id] : undefined, f = fc !== undefined;
       const save = month && o.days > month.days ? Math.round((1 - o.usdCents / (month.usdCents * o.days / month.days)) * 100) : 0;
-      const price = f ? `${usd(fc)}<span class="mute tiny"> first ${o.id === "month" ? "month" : "3 months"}, then ${usd(o.usdCents)}</span>` : `${usd(o.usdCents)}<span class="mute tiny"> / ${o.days} days</span>`;
+      const price = f ? `${usd(fc)}<span class="mute tiny"> first ${o.days === 30 ? "month" : "3 months"}, then ${usd(o.usdCents)}</span>` : `${usd(o.usdCents)}<span class="mute tiny"> / ${o.days} days</span>`;
       const tag = f ? `<span class="badge">Founder price: ${founder.left} of ${founder.spots} spots left</span>` : save > 0 ? `<span class="badge">Save ${save}%</span>` : "";
-      return `<article class="plan glass">${tag}<h3>${esc(NAME[o.id] || o.label)}</h3><div class="p">${price}</div><ul><li>About ${usd(Math.round((f ? fc : o.usdCents) / o.days))} a day</li><li>Every feature, one plan</li><li>24/7 server mode included</li></ul>${button(o)}</article>`;
+      return `<article class="plan glass">${tag}<h3>${esc(NAME[o.id] || o.label)}</h3><div class="p">${price}</div><ul><li>About ${usd(Math.round((f ? fc : o.usdCents) / o.days))} a day</li>${pk.perks.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>${button(o)}</article>`;
     }).join("");
-  };
+    return `<div class="plan-group"><h3 class="plan-group__title">${esc(pk.title)}</h3><p class="mute">${esc(pk.lead)}</p><div class="plans">${cards}</div></div>`;
+  }).join("");
   // API down: same cards, the button leads to the free trial
   const pricingStatic = () => {
     $("#plans").innerHTML = planCards(PLANS.options, PLANS.founder, () => `<a class="btn btn-primary" href="${esc(startHref)}"${/^https?:/.test(startHref) ? ' target="_blank" rel="noopener"' : ""}>Start free trial</a>`);
@@ -226,7 +237,31 @@ const SETTINGS = {
 
   // live counters from the API; stay hidden until there is something worth showing
   fetch(`${SETTINGS.API}/api/public/stats`).then((r) => (r.ok ? r.json() : null)).then((s) => {
-    if (!s || s.offersSent < SETTINGS.STATS_MIN) return;
+    if (!s) return;
+    // real wins, newest first: game, what was asked, price, how long ago (no seller or buyer names)
+    const wins = (s.recentWins || []).filter((w) => w.priceCents && w.at).slice(0, 5);
+    if (wins.length && s.ordersWon >= SETTINGS.WINS_MIN) {
+      const ago = (iso) => {
+        const m = Math.max(1, Math.round((Date.now() - Date.parse(iso)) / 60000));
+        return m < 60 ? `${m}m ago` : m < 1440 ? `${Math.round(m / 60)}h ago` : `${Math.round(m / 1440)}d ago`;
+      };
+      const list = $("#liveWinsList");
+      wins.forEach((w) => {
+        const li = document.createElement("li");
+        const what = document.createElement("span");
+        what.textContent = `${w.game} · ${w.what}`;
+        const price = document.createElement("strong");
+        price.className = "mono";
+        price.textContent = `$${(w.priceCents / 100).toFixed(2)}`;
+        const when = document.createElement("span");
+        when.className = "mute tiny";
+        when.textContent = ago(w.at);
+        li.append(what, price, when);
+        list.append(li);
+      });
+      $("#liveWins").hidden = false;
+    }
+    if (s.offersSent < SETTINGS.STATS_MIN || s.ordersWon < SETTINGS.WINS_MIN) return;
     $$("[data-stat]").forEach((el) => { el.textContent = Number(s[el.dataset.stat] || 0).toLocaleString("en-US"); });
     $("#liveStats").hidden = false;
   }).catch(() => {});
@@ -306,7 +341,7 @@ const SETTINGS = {
     if (new URLSearchParams(location.search).has("paid")) { form.hidden = false; $("#coPlan").textContent = "your plan"; $("#coMsg").textContent = "Thanks! Once the payment confirms, your plan is extended. Check the Account page in the panel."; $("#coMsg").className = "co-msg ok"; }
     let plan = null, method = methods[0];
 
-        $("#plans").innerHTML = planCards(options, founder, (o) => `<button class="btn btn-primary" type="button" data-plan="${esc(o.id)}">Buy ${esc(NAME[o.id] || o.label)}</button>`);
+    $("#plans").innerHTML = planCards(options, founder, (o) => `<button class="btn btn-primary" type="button" data-plan="${esc(o.id)}">Buy ${esc(NAME[o.id] || o.label)}</button>`);
     // the server decides who gets the founder price; a renewal pays the normal price
     const isFounder = () => founder && founder.left > 0 && founder.prices[plan.id] !== undefined;
     const price = () => isFounder() ? `${usd(founder.prices[plan.id])} (first payment) or ${usd(plan.usdCents)}` : usd(plan.usdCents);
