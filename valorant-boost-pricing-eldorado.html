@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to price Valorant rank boosts on Eldorado.gg (price table guide) | BoostPilot</title>
+<meta name="description" content="Build a Valorant rank boost price table for Eldorado.gg: price per division step, duo and extras, a floor price, delivery times, and how to tune it from the offers you lose.">
+<link rel="canonical" href="https://boostpilot.pro/valorant-boost-pricing-eldorado.html">
+<meta property="og:title" content="How to price Valorant rank boosts on Eldorado.gg">
+<meta property="og:description" content="A step-by-step price table for Valorant rank boosts, and how to tune it from real winning prices.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://boostpilot.pro/valorant-boost-pricing-eldorado.html">
+<meta name="theme-color" content="#0e1013">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e1013'/%3E%3Cpath d='M8 23L16 8l8 15-8-4.3z' fill='%23ff7a1a'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<style>
+.legal{max-width:760px;margin:0 auto;padding:96px 16px 64px;line-height:1.7}
+.legal h1{margin-bottom:8px;line-height:1.15;font-size:clamp(2rem,4.5vw,2.9rem)}
+.legal h2{margin:40px 0 8px;font-size:1.3rem}
+.legal li{margin:6px 0}
+.legal .tip{border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:14px 18px;margin:18px 0;background:rgba(255,255,255,.03)}
+.legal .cta{margin:44px 0 8px;padding:26px;border:1px solid var(--line);border-radius:14px;background:rgba(255,122,26,.06)}
+.legal .cta h2{margin-top:0}
+.legal .cta .btn{margin-top:10px}
+.legal ol.toc{padding-left:20px}
+.legal table{border-collapse:collapse;width:100%;margin:14px 0;font-size:.95rem}.legal th,.legal td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left}.legal td.n{font-family:"JetBrains Mono",monospace}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"How to price Valorant rank boosts on Eldorado.gg","datePublished":"2026-12-04","author":{"@type":"Organization","name":"BoostPilot"},"publisher":{"@type":"Organization","name":"BoostPilot"},"mainEntityOfPage":"https://boostpilot.pro/valorant-boost-pricing-eldorado.html"}
+</script>
+<script data-goatcounter="https://boostpilot.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<main class="legal">
+  <p><a href="index.html">&larr; BoostPilot</a></p>
+  <h1>How to price Valorant rank boosts on Eldorado.gg</h1>
+  <p class="mute">A seller guide · Updated 4 December 2026</p>
+
+  <p>Buyers on Eldorado ask for a range ("Gold 1 to Platinum 1, EU, solo") and you have seconds to answer with a price and a delivery time. Working it out by hand every time is slow and inconsistent. A price table fixes both: you decide your prices once, and every request is just a sum.</p>
+
+  <ol class="toc">
+    <li><a href="#steps">Price each division step, not each request</a></li>
+    <li><a href="#curve">Make higher ranks cost more per step</a></li>
+    <li><a href="#extras">Add duo, server and extras as percentages</a></li>
+    <li><a href="#floor">Set a floor price</a></li>
+    <li><a href="#time">Delivery time per step</a></li>
+    <li><a href="#tune">Tune the table from the offers you lose</a></li>
+    <li><a href="#mistakes">Common mistakes</a></li>
+  </ol>
+
+  <h2 id="steps">1. Price each division step, not each request</h2>
+  <p>Give every single step a price: Gold 1 → Gold 2, Gold 2 → Gold 3, and so on up to Radiant. A request's price is the sum of the steps in its range. Gold 1 → Platinum 1 is three steps (Gold 1→2, 2→3, Gold 3→Platinum 1), so it costs the three cells added up.</p>
+  <p>This keeps you consistent: two buyers asking for overlapping ranges get prices that make sense next to each other, and you never quote a long range cheaper than a shorter one inside it.</p>
+
+  <h2 id="curve">2. Make higher ranks cost more per step</h2>
+  <p>Each step is harder, slower and riskier the higher the rank, so the price per step should climb. An example table (example numbers to show the shape, <strong>not market prices</strong>; check your own market as in section 6):</p>
+  <table>
+    <thead><tr><th>Rank</th><th>Price per step</th><th>3 steps (whole rank)</th></tr></thead>
+    <tbody>
+      <tr><td>Iron</td><td class="n">$3.00</td><td class="n">$9.00</td></tr>
+      <tr><td>Bronze</td><td class="n">$3.50</td><td class="n">$10.50</td></tr>
+      <tr><td>Silver</td><td class="n">$4.50</td><td class="n">$13.50</td></tr>
+      <tr><td>Gold</td><td class="n">$6.00</td><td class="n">$18.00</td></tr>
+      <tr><td>Platinum</td><td class="n">$8.00</td><td class="n">$24.00</td></tr>
+      <tr><td>Diamond</td><td class="n">$12.00</td><td class="n">$36.00</td></tr>
+      <tr><td>Ascendant</td><td class="n">$18.00</td><td class="n">$54.00</td></tr>
+      <tr><td>Immortal</td><td class="n">$30.00</td><td class="n">$90.00</td></tr>
+    </tbody>
+  </table>
+  <p>With this table, Gold 1 → Platinum 1 is 3 × $6.00 = $18.00.</p>
+
+  <h2 id="extras">3. Add duo, server and extras as percentages</h2>
+  <p>Keep one base table and add the differences on top, instead of keeping separate tables you have to update one by one:</p>
+  <ul>
+    <li><strong>Duo queue</strong> (the buyer plays with you): usually a clear surcharge, because you carry a second player and games take longer.</li>
+    <li><strong>Server:</strong> a plus or minus percentage for regions where you have worse ping or less competition.</li>
+    <li><strong>Extras</strong> the buyer ticks, such as specific agents, streaming, offline mode or solo queue only: a small percentage each.</li>
+  </ul>
+  <p>Percentages scale with the order: a 10% extra on a $90 boost is worth more of your time than on a $9 one, and the price follows.</p>
+
+  <h2 id="floor">4. Set a floor price</h2>
+  <p>A one-step request in a low rank can come out at a few dollars, which may not be worth logging in for. A floor (for example $5) means no offer goes out below that amount, whatever the table says.</p>
+
+  <h2 id="time">5. Delivery time per step</h2>
+  <p>Your offer includes a guaranteed delivery time. Give each step a number of hours the same way you give it a price, and add them up. Be honest: a delivery time you beat earns a good review, one you miss costs one. Higher ranks usually need more hours per step.</p>
+
+  <h2 id="tune">6. Tune the table from the offers you lose</h2>
+  <p>Eldorado hides the other sellers' offers while a request is open, but when you lose, it shows the offer that won. Those winning prices are the market, and they are what your table should be compared with:</p>
+  <ul>
+    <li>For every lost request, note the range, the server and the winning price.</li>
+    <li>After a week or two, group them by rank. Where your price is clearly above the typical winning price, you are losing on price; lower those cells.</li>
+    <li>Where you win often, you may be too cheap; try a small increase there.</li>
+    <li>Change one rank group at a time and give it a few days, so you can see what worked.</li>
+    <li>Ignore the extreme outliers. Some offers are far below the real cost of the work; they are not a price to match.</li>
+  </ul>
+  <div class="tip">A quick way to move the whole table: a global percentage (for example −10%) on top of the cells, instead of editing every cell by hand.</div>
+
+  <h2 id="mistakes">7. Common mistakes</h2>
+  <ul>
+    <li><strong>One flat price per step for every rank.</strong> Low ranks end up overpriced and high ranks underpriced.</li>
+    <li><strong>Pricing from the cheapest offer you have seen.</strong> You will work for less than the job is worth. Compare with the typical winning price instead.</li>
+    <li><strong>Never changing the table.</strong> Prices move with the season and with the number of sellers. Check your lost offers every week.</li>
+    <li><strong>Offering on ranks you cannot finish fast.</strong> A missed delivery time costs more than the order brings.</li>
+  </ul>
+
+  <div class="cta">
+    <h2>Build this table once, let it answer every request</h2>
+    <p>BoostPilot has exactly this kind of rank price table, with duo, server and extras percentages, a floor price, hours per step and a live simulator that shows the offer a buyer would get. It answers new Eldorado requests within seconds and shows the winning price of the offers you lose, so tuning the table takes minutes.</p>
+    <p class="mute">3-day free trial with everything on. No card, no auto-renewal.</p>
+    <a class="btn btn-primary" href="https://panel.boostpilot.pro/kayit">Start free trial</a>
+    <a class="btn btn-ghost" href="eldorado-boosting-orders.html">Seller guide: get more orders</a>
+  </div>
+
+  <p class="mute tiny">BoostPilot is not affiliated with Eldorado.gg. Valorant is a trademark of Riot Games. See also: <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy policy</a> · <a href="refund.html">Refund policy</a></p>
+</main>
+</body>
+</html>

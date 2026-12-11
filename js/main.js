@@ -55,7 +55,7 @@ const SETTINGS = {
       { id: "c-week", plan: "standard", days: 7, usdCents: 500 }, { id: "c-month", plan: "standard", days: 30, usdCents: 1500 }, { id: "c-quarter", plan: "standard", days: 90, usdCents: 4000 },
       { id: "week", plan: "pro", days: 7, usdCents: 600 }, { id: "month", plan: "pro", days: 30, usdCents: 2000 }, { id: "quarter", plan: "pro", days: 90, usdCents: 5000 },
     ],
-    founder: { spots: 15, prices: { month: 1500, quarter: 4500, "c-month": 1125, "c-quarter": 3000 }, left: 15 },
+    founder: { spots: 15, prices: { month: 1500, quarter: 3750, "c-month": 1125, "c-quarter": 3000 }, left: 15 },
   };
   const usd = (c) => `$${(c / 100).toFixed(c % 100 ? 2 : 0)}`;
   const NAME = { "c-week": "Client · 1 week", "c-month": "Client · 1 month", "c-quarter": "Client · 3 months", week: "24/7 · 1 week", month: "24/7 · 1 month", quarter: "24/7 · 3 months" };
@@ -270,7 +270,9 @@ const SETTINGS = {
   /* games ring: spins on its own, drag to turn it, lets go with a little momentum */
   const stage = $(".gring-stage"), ring = $(".gring");
   if (stage && !reduced) {
-    const AUTO = -360 / 38; // deg per second, one turn in 38s
+    // speeds were tuned for 14 tiles; the ring is wider with more, so turn it slower to keep the same tile speed
+    const k = 14 / (Number(getComputedStyle(ring).getPropertyValue("--n")) || 14);
+    const AUTO = (-360 / 38) * k; // deg per second
     let angle = 0, vel = AUTO, dragging = false, hover = false, lastX = 0, lastT = 0, prev = performance.now();
     const frame = (now) => {
       const dt = Math.min((now - prev) / 1000, 0.05); prev = now;
@@ -291,10 +293,10 @@ const SETTINGS = {
     });
     stage.addEventListener("pointermove", (e) => {
       if (!dragging) return;
-      const d = (e.clientX - lastX) * 0.35, t = Math.max(e.timeStamp - lastT, 1);
+      const d = (e.clientX - lastX) * 0.35 * k, t = Math.max(e.timeStamp - lastT, 1);
       angle += d; vel = (d / t) * 1000; lastX = e.clientX; lastT = e.timeStamp;
     });
-    const end = () => { dragging = false; stage.classList.remove("drag"); vel = Math.max(-720, Math.min(720, vel)); };
+    const end = () => { dragging = false; stage.classList.remove("drag"); vel = Math.max(-720 * k, Math.min(720 * k, vel)); };
     stage.addEventListener("pointerup", end);
     stage.addEventListener("pointercancel", end);
   }

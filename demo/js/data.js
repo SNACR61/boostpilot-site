@@ -4,8 +4,9 @@
 window.SITE = {
   shopName: 'BoostPilot',
   eldoradoUrl: 'https://www.eldorado.gg/users/Sparcity',
-  // local panel API for now; on deploy point it at the real API host
-  priceApi: 'http://127.0.0.1:4000/api/public/prices/d09a684d-b50d-42e3-b6bf-eab731303955',
+  // empty until the live seller's id is known: https://panel.boostpilot.pro/api/public/prices/<live user id>
+  // (a local 127.0.0.1 URL here makes every visitor's browser hit their own machine and log an error)
+  priceApi: '',
   // numbers from the seller's Eldorado profile (2026-11-10); null hides the rating badge and the reviews section
   stats: { rating: '100%', reviews: 351 },
   // verbatim from the seller's public Eldorado reviews page (names masked by Eldorado)
