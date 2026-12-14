@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BoostPilot | Security and permissions</title>
+<meta name="description" content="What the BoostPilot Chrome extension can access, why each permission is needed, and how your Eldorado account data is handled.">
+<link rel="canonical" href="https://boostpilot.pro/security.html">
+<meta name="theme-color" content="#0e1013">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e1013'/%3E%3Cpath d='M8 23L16 8l8 15-8-4.3z' fill='%23ff7a1a'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<style>.legal{max-width:760px;margin:0 auto;padding:96px 16px 64px;line-height:1.65}.legal h1{margin-bottom:8px}.legal h2{margin:36px 0 8px;font-size:1.25rem}.legal li{margin:6px 0}
+.perm{width:100%;border-collapse:collapse;margin:12px 0;font-size:.95rem}.perm th,.perm td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.08)}.perm th{font-weight:600;white-space:nowrap}.perm code{font-family:'JetBrains Mono',monospace;font-size:.85em}
+@media (max-width:560px){.perm th,.perm td{display:block;padding:6px 0;border:0}.perm tr{display:block;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08)}}</style>
+<script data-goatcounter="https://boostpilot.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<main class="legal">
+  <p><a href="index.html">&larr; BoostPilot</a></p>
+  <h1>Security and permissions</h1>
+  <p class="mute">Last updated: 15 December 2026</p>
+
+  <p>BoostPilot sends offers from your own Eldorado account, so it needs access to that account. This page lists exactly what the extension can touch, why, and what it never does. The extension is published in the <a href="https://chromewebstore.google.com/detail/lmgomdjcflfpjlnlpdmipekjenoeichl" target="_blank" rel="noopener">Chrome Web Store</a>, where Google reviewed it before listing, and it updates automatically from there.</p>
+
+  <h2>Permissions, one by one</h2>
+  <table class="perm">
+    <tr><th><code>eldorado.gg</code></th><td>Reads boosting requests and sends offers in your logged-in Eldorado tab.</td></tr>
+    <tr><th><code>app.talkjs.com</code></th><td>Eldorado's chat runs on TalkJS. Needed to send your first message to the buyer and show order info inside the chat.</td></tr>
+    <tr><th><code>api.boostpilot.pro</code></th><td>Your BoostPilot account: your rules, prices and the log of offers sent.</td></tr>
+    <tr><th><code>storage</code></th><td>Keeps the pairing key for your BoostPilot account, the bot status and your language.</td></tr>
+    <tr><th><code>alarms</code></th><td>Checks the request list while the bot is running and sends delayed offers on time.</td></tr>
+    <tr><th><code>notifications</code></th><td>Tells you when an offer went out, a buyer replied, or the bot needs you (for example, you were logged out).</td></tr>
+    <tr><th><code>scripting</code></th><td>Runs only in your Eldorado tab, to send the chat message through the chat already on the page.</td></tr>
+    <tr><th><code>cookies</code> (optional)</th><td>Asked only when you turn on 24/7 mode. See below.</td></tr>
+  </table>
+  <p>The extension has no access to other websites, your browsing history or your other tabs. All of its code ships inside the package; the server only sends data (your rules and prices), never code.</p>
+
+  <h2>What BoostPilot never does</h2>
+  <ul>
+    <li>Never asks for or stores your Eldorado password.</li>
+    <li>Never withdraws money, changes your payout details or touches your Eldorado balance.</li>
+    <li>Never changes your Eldorado profile, listings or account settings.</li>
+    <li>Never sends offers or messages you did not set up: every price and text comes from your own rules in the panel.</li>
+  </ul>
+
+  <h2>24/7 mode and your session</h2>
+  <p>24/7 mode is off by default. When you turn it on, Chrome asks you for the <code>cookies</code> permission and the extension sends your Eldorado <em>session</em> (not your password) to our server, so the bot can keep working while your computer is off.</p>
+  <ul>
+    <li>The session is stored encrypted and is used only to read requests, send offers and chat for you.</li>
+    <li>Turning 24/7 off in the extension deletes it from our server.</li>
+    <li>Logging out of Eldorado, or changing your Eldorado password, ends that session immediately on Eldorado's side.</li>
+  </ul>
+
+  <h2>Your BoostPilot account</h2>
+  <ul>
+    <li>Passwords are hashed; we never see them.</li>
+    <li>The panel and API are served only over HTTPS.</li>
+    <li>The extension is paired with a key you can revoke from the panel at any time; a revoked key stops the bot at once.</li>
+  </ul>
+
+  <h2>Honest limits</h2>
+  <p>BoostPilot acts like a fast seller: it sends offers and messages from your account, the same actions you could do by hand. We cannot promise how Eldorado or any marketplace will treat automated activity, and no system is perfectly safe. Use your own judgement and Eldorado's rules.</p>
+
+  <h2>Report a problem</h2>
+  <p>Found a security issue? Write to <a href="mailto:support@boostpilot.pro">support@boostpilot.pro</a> or open a ticket on our Discord. We reply quickly and credit reports that help.</p>
+
+  <p class="mute">See also: <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="refund.html">Refund policy</a></p>
+</main>
+</body>
+</html>
