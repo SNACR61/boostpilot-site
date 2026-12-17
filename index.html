@@ -282,6 +282,7 @@
         <button type="button" role="tab" id="dt-3" aria-controls="dp-3" aria-selected="false" tabindex="-1">Chat</button>
         <button type="button" role="tab" id="dt-4" aria-controls="dp-4" aria-selected="false" tabindex="-1">Analytics</button>
         <button type="button" role="tab" id="dt-5" aria-controls="dp-5" aria-selected="false" tabindex="-1">Control center</button>
+        <button type="button" role="tab" id="dt-6" aria-controls="dp-6" aria-selected="false" tabindex="-1">Setup wizard</button>
       </div>
       <div class="dash-body">
         <div class="dash-pane" role="tabpanel" id="dp-1" aria-labelledby="dt-1">
@@ -289,34 +290,41 @@
           <p>When you lose an offer, BoostPilot reads the price of the offer that won it. The panel puts it next to yours, job by job, and sums it up: how many jobs you lost on price, how much cheaper the winner was on average, and how many of them a discount of a few percent would have won.</p>
           <p>The market table breaks it down per rank step, for each game you work in. For each step, like Gold 2 → Gold 3, you see the market median, your price and how many percent you are above or below. You know exactly where you are too expensive and where you leave money on the table.</p>
           <ul class="ticks"><li>Winning price read from every lost offer</li><li>Market median per rank step, per game</li><li>Your difference to the market in percent</li><li>Tells you when a loss was not about price, but about delivery time or rating</li></ul>
-          <figure class="dash-shot"><img src="img/panel/market.png" width="1730" height="1415" alt="BoostPilot competitor analysis: your average price against the lowest and median competitor, and a market table per rank step" loading="lazy" decoding="async"></figure>
+          <figure class="dash-shot"><img src="img/panel/market.png" width="1760" height="2309" alt="BoostPilot competitor analysis: your average price against the lowest and median competitor, and a market table per rank step" loading="lazy" decoding="async"></figure>
         </div>
         <div class="dash-pane" role="tabpanel" id="dp-2" aria-labelledby="dt-2" hidden>
           <h3>Price from the market, in one click</h3>
           <p>Set a price for every rank step, solo and duo separately. Under each cell you see the current market price for that step. "Fill from market price" sets the steps that have data to the market median, so your table follows the market without guesswork.</p>
           <p>The price simulator next to the table shows the exact offer, delivery time and buyer message the bot would send for any request, before a real one comes in. A price mode (cheap −12%, normal, premium +12% or custom) shifts every price at once when the market moves, and a floor price makes sure no offer goes below what you accept.</p>
           <ul class="ticks"><li>Market price under every cell</li><li>Fill the table from the market median</li><li>Price modes and a floor price</li><li>Live simulator: price, time and message</li></ul>
-          <figure class="dash-shot"><img src="img/panel/rules.png" width="1750" height="1560" alt="BoostPilot rank price table with market prices under each cell, next to the live price simulator" loading="lazy" decoding="async"></figure>
+          <figure class="dash-shot"><img src="img/panel/rules.png" width="1760" height="1394" alt="BoostPilot rank price table with market prices under each cell, next to the live price simulator" loading="lazy" decoding="async"></figure>
         </div>
         <div class="dash-pane" role="tabpanel" id="dp-3" aria-labelledby="dt-3" hidden>
           <h3>Every buyer chat, with the order beside it</h3>
           <p>Your Eldorado conversations sync to the panel. Search by buyer, game or message, open one and the request it belongs to sits next to the chat: game, category, current and desired rank, mode, server, delivery time, your offer, the winning price and whether you won it. You answer without hunting for the order.</p>
           <p>Reply from the panel or with one tap on a saved template. Buyers who already bought get a badge in the chat list, and follow-up and thank-you messages can go out on their own.</p>
           <ul class="ticks"><li>Order details next to each conversation</li><li>Search across all chats</li><li>Reply templates, saved from what you write</li><li>Won buyers marked in the list</li><li>Automatic follow-up and thank-you messages</li></ul>
-          <figure class="dash-shot"><img src="img/panel/chat.png" width="1144" height="711" alt="BoostPilot chat: the conversation list with search, a buyer conversation about Gold 2 to Platinum 1 duo, and the won order details beside it" loading="lazy" decoding="async"></figure>
+          <figure class="dash-shot"><img src="img/panel/chat.png" width="1760" height="1145" alt="BoostPilot chat: the conversation list with search, a buyer conversation about Gold 2 to Platinum 1 duo, and the won order details beside it" loading="lazy" decoding="async"></figure>
         </div>
         <div class="dash-pane" role="tabpanel" id="dp-4" aria-labelledby="dt-4" hidden>
           <h3>Know what works</h3>
           <p>Offers sent, offers won, amount won and average offer at a glance, for today, 7 or 30 days, for all games or one game. Win rate, daily sends and earnings, wins per category and your busiest hours show where your orders come from.</p>
           <p>"Why didn't we bid?" lists every request the bot skipped and the reason: rank outside your range, too many competing offers, a blocked word, a daily limit. If you miss jobs, you see which rule to change.</p>
           <ul class="ticks"><li>Win rate and earnings over time</li><li>Best hours and categories</li><li>Filter by game</li><li>Skipped requests with the reason</li></ul>
-          <figure class="dash-shot"><img src="img/panel/analytics.png" width="1730" height="780" alt="BoostPilot analytics: offers sent, offers won, amount won, average offer and win rate" loading="lazy" decoding="async"></figure>
+          <figure class="dash-shot"><img src="img/panel/analytics.png" width="1760" height="820" alt="BoostPilot analytics: offers sent, offers won, amount won, average offer, win rate and a 14-day chart of offers and wins" loading="lazy" decoding="async"></figure>
         </div>
         <div class="dash-pane" role="tabpanel" id="dp-5" aria-labelledby="dt-5" hidden>
           <h3>Start, pause, stay in charge</h3>
           <p>One switch turns the bot on or off, or runs it for 1, 4 or 12 hours and stops by itself. Working hours, daily and hourly limits and a random delay keep the pace human. Ready presets (aggressive, balanced, profit) set prices, limits and the competitor filter in one go.</p>
           <ul class="ticks"><li>On/off and timed runs</li><li>Working hours, daily and hourly limits</li><li>Skip requests with too many competing offers</li><li>Live status of the extension</li></ul>
-          <figure class="dash-shot"><img src="img/panel/control.png" width="1182" height="555" alt="BoostPilot control center: bot running, with 1, 4 and 12 hour timers" loading="lazy" decoding="async"></figure>
+          <figure class="dash-shot"><img src="img/panel/control.png" width="1525" height="811" alt="BoostPilot control center: bot running, with 1, 4 and 12 hour timers" loading="lazy" decoding="async"></figure>
+        </div>
+        <div class="dash-pane" role="tabpanel" id="dp-6" aria-labelledby="dt-6" hidden>
+          <h3>Set up in a few minutes</h3>
+          <p>A 9-step wizard walks you through it: your games and categories, servers, the highest rank you take, duo and its extra charge, delivery speed, your price level and the message buyers get. Every step shows what the bot will actually send.</p>
+          <p>Pick a price preset (aggressive, balanced or profit) and fine-tune it with one slider; example orders update their price as you move it. The message step has fill-in chips for rank, server and delivery time, with a live preview. Everything stays editable in Rules later.</p>
+          <ul class="ticks"><li>9 short steps, from game to summary</li><li>Rank cap with rank icons</li><li>Duo and delivery speed in one tap</li><li>Price slider with live example orders</li><li>Message builder with live preview</li></ul>
+          <figure class="dash-shot"><img src="img/panel/wizard.png" width="1760" height="1100" alt="BoostPilot setup wizard, price step: aggressive, balanced and profit presets, a price slider and live prices for three example orders" loading="lazy" decoding="async"></figure>
         </div>
       </div>
     </div>
