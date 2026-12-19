@@ -33,6 +33,8 @@ let renderer, composer, bloom, scene, camera, clock, intro, canvas;
 let rings = [], ringGroup, grid, ambient, trail, jetMat, light;
 let scroll = 0, section = 'hero', sec = SECTIONS.hero, ready = false, dirty = true, raf = 0;
 let reduced = false, mobile = false;
+// quality governor: weak GPUs drop render resolution instead of the whole page dropping to 30fps
+let quality = 1, qT = 0, qN = 0;
 const mouse = new THREE.Vector2(), mouseS = new THREE.Vector2();
 const ringState = [];
 const vel = new THREE.Vector3(), prev = new THREE.Vector3(), tmp = new THREE.Vector3();
@@ -217,6 +219,10 @@ function frame() {
   if (reduced && !intro.active && !dirty) return;
   step(reduced ? (dirty ? 1.5 : 0.016) : dt);
   dirty = false;
+  if (!reduced && quality > 0.5) {
+    qT += dt; qN++;
+    if (qN === 90) { if (qT / qN > 1 / 50) { quality = Math.max(0.5, quality - 0.15); resize(); } qT = 0; qN = 0; }
+  }
   composer ? composer.render() : renderer.render(scene, camera);
 }
 
@@ -225,7 +231,7 @@ function resize() {
   const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight;
   if (!w || !h) return;
   mobile = w < 768 || matchMedia('(pointer:coarse)').matches;
-  const dpr = Math.min(devicePixelRatio || 1, mobile ? 1.5 : 2);
+  const dpr = Math.min(devicePixelRatio || 1, mobile ? 1.25 : 1.5) * quality;
   renderer.setPixelRatio(dpr);
   renderer.setSize(w, h, false);
   camera.aspect = w / h; camera.updateProjectionMatrix();
@@ -243,7 +249,7 @@ window.BPScene = {
     reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     mobile = innerWidth < 768 || matchMedia('(pointer:coarse)').matches;
     try {
-      renderer = new THREE.WebGLRenderer({ canvas, antialias: !mobile, powerPreference: 'high-performance' });
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.1;
       build();
