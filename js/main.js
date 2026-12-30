@@ -68,16 +68,19 @@ const SETTINGS = {
   faqLd.type = "application/ld+json";
   faqLd.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: [...document.querySelectorAll("#faq details")].map((d) => ({ "@type": "Question", name: d.querySelector("summary").textContent, acceptedAnswer: { "@type": "Answer", text: d.querySelector("div").textContent } })) });
   document.head.append(faqLd);
-  const planCards = (options, founder, button) => PACKAGES.map((pk) => {
+  // the sale ends at midnight Istanbul time: name the last full day
+  const saleEnd = (sale) => new Date(Date.parse(sale.until) - 1).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "Europe/Istanbul" });
+  const planCards = (options, founder, button, sale) => PACKAGES.map((pk) => {
     const own = options.filter((o) => (o.plan || "pro") === pk.plan);
     if (!own.length) return "";
     const month = own.find((o) => o.days === 30);
     const cards = own.map((o) => {
-      const fc = founder && founder.left > 0 ? founder.prices[o.id] : undefined, f = fc !== undefined;
+      const sc = sale ? sale.prices[o.id] : undefined, onSale = sc !== undefined;
+      const fc = !onSale && founder && founder.left > 0 ? founder.prices[o.id] : undefined, f = fc !== undefined;
       const save = month && o.days > month.days ? Math.round((1 - o.usdCents / (month.usdCents * o.days / month.days)) * 100) : 0;
-      const price = f ? `${usd(fc)}<span class="mute tiny"> first ${o.days === 30 ? "month" : "3 months"}, then ${usd(o.usdCents)}</span>` : `${usd(o.usdCents)}<span class="mute tiny"> / ${o.days} days</span>`;
-      const tag = f ? `<span class="badge">Founder price: ${founder.left} of ${founder.spots} spots left</span>` : save > 0 ? `<span class="badge">Save ${save}%</span>` : "";
-      return `<article class="plan glass">${tag}<h3>${esc(NAME[o.id] || o.label)}</h3><div class="p">${price}</div><ul><li>About ${usd(Math.round((f ? fc : o.usdCents) / o.days))} a day</li>${pk.perks.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>${button(o)}</article>`;
+      const price = onSale ? `${usd(sc)}<span class="mute tiny"> / ${o.days} days, normally <s>${usd(o.usdCents)}</s></span>` : f ? `${usd(fc)}<span class="mute tiny"> first ${o.days === 30 ? "month" : "3 months"}, then ${usd(o.usdCents)}</span>` : `${usd(o.usdCents)}<span class="mute tiny"> / ${o.days} days</span>`;
+      const tag = onSale ? `<span class="badge">${esc(sale.name)}: ${Math.round((1 - sc / o.usdCents) * 100)}% off until ${saleEnd(sale)}</span>` : f ? `<span class="badge">Founder price: ${founder.left} of ${founder.spots} spots left</span>` : save > 0 ? `<span class="badge">Save ${save}%</span>` : "";
+      return `<article class="plan glass">${tag}<h3>${esc(NAME[o.id] || o.label)}</h3><div class="p">${price}</div><ul><li>About ${usd(Math.round((onSale ? sc : f ? fc : o.usdCents) / o.days))} a day</li>${pk.perks.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>${button(o)}</article>`;
     }).join("");
     return `<div class="plan-group"><h3 class="plan-group__title">${esc(pk.title)}</h3><p class="mute">${esc(pk.lead)}</p><div class="plans">${cards}</div></div>`;
   }).join("");
@@ -326,7 +329,7 @@ const SETTINGS = {
   async function initCheckout() {
     const res = await fetch(`${SETTINGS.API}/api/public/billing`);
     if (!res.ok) throw new Error(String(res.status));
-    const { options, methods, details, founder } = await res.json();
+    const { options, methods, details, founder, sale } = await res.json();
     if (!options.length || !methods.length) return pricingStatic();
     const LABEL = { crypto: "Crypto (USDT, BTC, LTC, ...)", btc: "Bitcoin", eldorado: "Eldorado balance" };
     const REF = { btc: "Transaction ID (TXID)", eldorado: "Eldorado order number or your username" };
@@ -343,10 +346,11 @@ const SETTINGS = {
     if (new URLSearchParams(location.search).has("paid")) { form.hidden = false; $("#coPlan").textContent = "your plan"; $("#coMsg").textContent = "Thanks! Once the payment confirms, your plan is extended. Check the Account page in the panel."; $("#coMsg").className = "co-msg ok"; }
     let plan = null, method = methods[0];
 
-    $("#plans").innerHTML = planCards(options, founder, (o) => `<button class="btn btn-primary" type="button" data-plan="${esc(o.id)}">Buy ${esc(NAME[o.id] || o.label)}</button>`);
+    $("#plans").innerHTML = planCards(options, founder, (o) => `<button class="btn btn-primary" type="button" data-plan="${esc(o.id)}">Buy ${esc(NAME[o.id] || o.label)}</button>`, sale);
     // the server decides who gets the founder price; a renewal pays the normal price
     const isFounder = () => founder && founder.left > 0 && founder.prices[plan.id] !== undefined;
-    const price = () => isFounder() ? `${usd(founder.prices[plan.id])} (first payment) or ${usd(plan.usdCents)}` : usd(plan.usdCents);
+    const salePrice = () => sale ? sale.prices[plan.id] : undefined;
+    const price = () => salePrice() !== undefined ? usd(salePrice()) : isFounder() ? `${usd(founder.prices[plan.id])} (first payment) or ${usd(plan.usdCents)}` : usd(plan.usdCents);
     $("#coMethods").insertAdjacentHTML("beforeend", methods.map((m, i) => `<label class="co-method"><input type="radio" name="coMethod" value="${esc(m)}"${i ? "" : " checked"}> ${esc(LABEL[m] || m)}</label>`).join(""));
 
     const copyBtn = (t) => `<button class="btn btn-ghost btn-sm" type="button" data-copy="${esc(t)}">Copy</button>`;
